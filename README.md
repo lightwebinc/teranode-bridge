@@ -15,14 +15,7 @@ front of a Teranode cluster, hands each object class to the cluster service that
 owns it, and submits cluster-produced subtrees and blocks back onto the object
 plane, while the Teranode cluster itself stays **vanilla**.
 
-```
-   object plane ══push══▶  teranode-bridge                Teranode LAN
-                           ├── tx lane      → propagation      (cluster ingest)
-                           ├── subtree lane → cache + announce ─────┐
-                           ├── block lane   → cache + announce ─────┤
-                           ├── retrieval plane   ◀────── asset pull ┘
-                           └── reverse: blockchain Subscribe → BRC-143/144 → up
-```
+![teranode-bridge sits between the object plane and an unmodified Teranode cluster: pushed transactions, subtrees and blocks go in, and the cluster's own subtrees and blocks come back out.](docs/figures/teranode-bridge.svg)
 
 ## Why an announce shim
 
@@ -119,7 +112,7 @@ non-zero means the object plane returned different bytes than were published.
 A Kubernetes Helm chart is published from a dedicated chart repository:
 
 - Repository: [`charts/teranode-bridge`](https://github.com/lightwebinc/charts/tree/main/charts/teranode-bridge)
-- OCI: `helm install bridge oci://ghcr.io/lightwebinc/charts/teranode-bridge --version 0.10.1`
+- OCI: `helm install bridge oci://ghcr.io/lightwebinc/charts/teranode-bridge --version 0.10.4`
 
 `config.peerId` is required, and `config.advertise`, `config.propagation` and
 `config.kafka` unless `config.mode=sink`. See the chart README for scaling rules.

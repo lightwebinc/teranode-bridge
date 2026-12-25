@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="t">teranode-bridge: pushed delivery into an unmodified Teranode cluster</title>
+  <desc id="d">The object plane pushes transactions, subtrees and blocks to the bridge on one lane per class. The bridge hands transactions to the cluster's propagation service, caches and announces subtrees and blocks, and serves the cluster's pulls from its cache. In the other direction it publishes the subtrees and blocks the cluster produces back onto the object plane.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#9aa3b5"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5b93f5"/>
+    </marker>
+    <style>
+      .box { fill: #14171e; stroke: #4a5366; stroke-width: 1.5; }
+      .node { fill: #0b1426; stroke: #5b93f5; stroke-width: 1.5; }
+      .key { fill: #2f6fde; }
+      .h { font-size: 15px; font-weight: 650; fill: #eef1f7; }
+      .s { font-size: 12.5px; fill: #b4bccb; }
+      .w { font-size: 15px; font-weight: 650; fill: #ffffff; }
+      .wb { font-size: 12px; font-weight: 500; fill: #ffffff; }
+      .lab { font-size: 12px; fill: #b4bccb; }
+      .line { stroke: #9aa3b5; stroke-width: 1.6; fill: none; }
+      .plane { stroke: #5b93f5; stroke-width: 2.4; fill: none; }
+    </style>
+  </defs>
+    <rect width="960" height="400" fill="#000000"/>
+
+  <!-- object plane -->
+  <rect class="box" x="24" y="60" width="160" height="276" rx="12"/>
+  <text class="h" x="40" y="92">Object plane</text>
+  <text class="s" x="40" y="114">pushes transactions,</text>
+  <text class="s" x="40" y="131">subtrees and blocks</text>
+  <text class="s" x="40" y="148">down, and carries</text>
+  <text class="s" x="40" y="165">the cluster's own</text>
+  <text class="s" x="40" y="182">back up</text>
+
+  <!-- the bridge -->
+  <rect class="node" x="334" y="24" width="260" height="328" rx="14"/>
+  <text class="h" x="350" y="48">teranode-bridge</text>
+
+  <!-- lanes down, objects up -->
+  <path class="plane" d="M184 97H346" marker-end="url(#b)"/>
+  <text class="lab" x="196" y="89">one lane per class</text>
+  <path class="plane" d="M350 299H188" marker-end="url(#b)"/>
+  <text class="lab" x="196" y="291">subtrees, blocks</text>
+
+  <rect class="key" x="350" y="60" width="228" height="74" rx="9"/>
+  <text class="w" x="364" y="85">Ingest</text>
+  <text class="wb" x="364" y="105">hands transactions on, caches</text>
+  <text class="wb" x="364" y="121">and announces subtrees, blocks</text>
+
+  <rect class="box" x="350" y="150" width="228" height="74" rx="9"/>
+  <text class="h" x="364" y="175">Retrieval plane</text>
+  <text class="s" x="364" y="195">serves the cluster's pulls</text>
+  <text class="s" x="364" y="211">from the cache</text>
+
+  <rect class="key" x="350" y="262" width="228" height="74" rx="9"/>
+  <text class="w" x="364" y="287">Reverse</text>
+  <text class="wb" x="364" y="307">publishes what the cluster</text>
+  <text class="wb" x="364" y="323">produces, in the same formats</text>
+
+  <!-- cluster -->
+  <rect class="box" x="724" y="60" width="212" height="276" rx="12"/>
+  <text class="h" x="740" y="92">Teranode cluster</text>
+  <text class="s" x="740" y="114">unmodified: it fetches</text>
+  <text class="s" x="740" y="131">and validates as it</text>
+  <text class="s" x="740" y="148">would from a peer</text>
+
+  <path class="line" d="M578 97H720" marker-end="url(#a)"/>
+  <text class="lab" x="604" y="89">transactions,</text>
+  <text class="lab" x="604" y="115">announcements</text>
+  <path class="line" d="M724 187H582" marker-end="url(#a)"/>
+  <text class="lab" x="604" y="179">pulls</text>
+  <path class="line" d="M724 299H582" marker-end="url(#a)"/>
+  <text class="lab" x="604" y="291">notifications</text>
+
+  <text class="lab" x="24" y="384">A bridge, not a node: it validates nothing, stores nothing permanently and holds no chain state.</text>
+</svg>
