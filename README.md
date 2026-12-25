@@ -15,6 +15,8 @@ front of a Teranode cluster, hands each object class to the cluster service that
 owns it, and submits cluster-produced subtrees and blocks back onto the object
 plane, while the Teranode cluster itself stays **vanilla**.
 
+![teranode-bridge sits between the object plane and an unmodified Teranode cluster: pushed transactions, subtrees and blocks go in, and the cluster's own subtrees and blocks come back out.](docs/figures/teranode-bridge.svg)
+
 ```
    object plane ══push══▶  teranode-bridge                Teranode LAN
                            ├── tx lane      → propagation      (cluster ingest)
