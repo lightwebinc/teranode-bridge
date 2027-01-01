@@ -23,7 +23,7 @@ name: propbench
 services:
   kafka:
     container_name: propbench-kafka
-    image: redpandadata/redpanda:latest@sha256:ba4172f2ca0b196344b96a41e0ce557ddd3fab46523b0724df313ab87886ecdd
+    image: redpandadata/redpanda:latest@sha256:53ddd88f3e1b435b82e8f69037c8396c2748f5b718db89c6693e315afd3e7113
     networks: [propbench]
     command:
       - redpanda start
