@@ -16,7 +16,7 @@ This repository's own source is Apache-2.0 and is in LICENSE, not here.
 
 Contents:
    1. github.com/beorn7/perks  (MIT License)
-   2. github.com/cenkalti/backoff/v5  (MIT License)
+   2. github.com/cenkalti/backoff/v7  (MIT License)
    3. github.com/cespare/xxhash/v2  (MIT License)
    4. github.com/felixge/httpsnoop  (MIT License)
    5. github.com/go-logr/logr  (Apache License 2.0)
@@ -85,7 +85,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ================================================================================
-2. github.com/cenkalti/backoff/v5
+2. github.com/cenkalti/backoff/v7
    MIT License
 ================================================================================
 
